@@ -4,7 +4,7 @@ Open the iteration index and each version path under /complement-iterations/.
 
 The final World release is v7, World Two is v1, and Postcards with its local screensaver is v15. These identities refer to the supplied release checkouts; the static adaptations are new builds, not byte-identical hosted artifacts. The library prototype comes from the preserved September source archive; Postal Club comes from the verified original release.
 
-Every demo runs with third-party requests blocked. Maps use an original approximate schematic and bundled OpenStreetMap public-place snapshots, without live tiles, geocoding, venue photos, or walking directions. Map invitation sharing and replies are unavailable. The Book form cannot collect or transmit details. Private preorder records are excluded. Local social/library demos use clearly labeled fictional samples and separate browser storage.
+Every demo runs with third-party requests blocked. Maps use locally bundled street, park and shoreline data from NYC Open Data and bundled OpenStreetMap public-place snapshots, without live tiles, geocoding, venue photos, or walking directions. Map invitation sharing and replies are unavailable. The Book form cannot collect or transmit details. Private preorder records are excluded. Local social/library demos use clearly labeled fictional samples and separate browser storage.
 
 Cambria, Gallisia and other font binaries are excluded. Installed system font fallbacks change typography. Couple Destroyer includes the original 68 photographs and thumbnails. Together Apart uses schematic stand-ins. They retain local licensed ML models and support browser-local editing. p5 requires unsafe-eval in these two editions only; all third-party network destinations remain disallowed.
 

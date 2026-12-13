@@ -1,1 +1,6 @@
-Reference map schematic created for this offline review and dedicated to the public domain under CC0 1.0. It is approximate artwork and is not suitable for navigation. Public place coordinates remain attributed to OpenStreetMap contributors (ODbL).
+Map geometry adapted from NYC Open Data by the City of New York.
+Centerline https://data.cityofnewyork.us/d/inkn-q76z
+Parks Properties https://data.cityofnewyork.us/d/enfh-gkve
+Borough Boundaries https://data.cityofnewyork.us/d/gthc-hcne
+Place data © OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright
+For illustration only. No City endorsement.
