@@ -1,0 +1,9 @@
+Bundled local runtime notices
+
+p5.js 1.11.11 is identified by the exact runtime banner. Its license and original unminified source from the public p5 1.11.11 npm distribution are provided in third-party/. The runtime translation backend loadPath has been disabled for this offline release. The original p5 source preserves its bundled dependency attribution comments. No library CDN request is needed.
+
+The fflate MIT notice is provided from its 0.8.2 distribution. The minified app build does not independently expose a fflate version identifier.
+
+ONNX Runtime and model license files are retained in ort/LICENSE, models/LICENSE and models/SlimSAM-LICENSE. All model weights, WASM and worker assets are local.
+
+No bundled Cambria, Gallisia or other font files remain. Typography uses installed system fallbacks. Every photographic source and thumbnail has been replaced with original CC0 schematic artwork; the unverified original photos are excluded.

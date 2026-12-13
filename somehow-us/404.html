@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Two lives. A thousand turns. A little calculator for the odds of finding each other.">
+  <title>COMPLEMENT</title>
+  <link rel="icon" href="art/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="complement.css">
+  <script src="calculator.js" type="module"></script>
+</head>
+<body><p role="note" style="position:relative;z-index:50;padding:8px;text-align:center;font:11px Arial">Offline scenario demo · Five bundled cities with illustrative rounded population values · Nothing is sent or saved · Use invented histories</p>
+  <div class="dream-world" aria-hidden="true">
+    <img class="dream-cupid cupid-left" src="art/cupid-animated.svg" alt="" width="4500" height="4500">
+    <img class="dream-cupid cupid-right" src="art/cupid-animated.svg" alt="" width="4500" height="4500">
+    <img class="dream-heart" src="art/heart.svg" alt="" width="1788" height="2347">
+    <img class="dream-compass" src="art/compass.svg" alt="" width="1886" height="1829">
+    <img class="dream-swan" src="art/swan.svg" alt="" width="3810" height="2007">
+  </div>
+  <header class="header">
+    <a class="brand" href="./" aria-label="Complement home">Complement</a>
+    <button class="about-button" id="about" aria-label="About the calculation">?</button>
+  </header>
+
+  <main>
+    <div class="calculator">
+      <section class="result" aria-label="Your result">
+        <div class="result-top"><span class="eyebrow" id="result-label">MEETING THIS PERSON</span></div>
+        <img class="whispering-angels" src="art/angels-animated.svg" alt="" width="1109" height="875" aria-hidden="true">
+        <div class="number" aria-live="polite" aria-atomic="true"><span id="percentage">—</span><span class="percent">%</span></div>
+        <p class="result-message" id="result-message"></p>
+        <div class="love-result"><h2>Finding lasting love</h2><div class="love-percentages" aria-live="polite"><span>You <strong id="you-love">—%</strong></span><span>Them <strong id="them-love">—%</strong></span></div></div>
+        <div class="result-bottom"><span id="result-detail"></span><span aria-hidden="true">↗</span></div>
+      </section>
+
+      <form id="calculator-form" class="form">
+        <div class="form-heading"><h2>Your two paths</h2><button type="button" id="example" class="text-button">Try an example <span aria-hidden="true">↗</span></button></div>
+        <div class="people">
+          <fieldset><legend><span class="person-dot you-dot"></span>You</legend>
+            <label for="you-born">Born in</label><input id="you-born" name="youBorn" placeholder="City, country" autocomplete="off" maxlength="100">
+            <label for="you-birth-year">Birth year</label><input id="you-birth-year" name="youBirthYear" type="number" placeholder="2000" required min="1900" step="1">
+            <div class="history" id="you-history"></div><button class="text-button add-city" type="button" data-add="you">+ Add a past city</button>
+          </fieldset>
+          <fieldset><legend><span class="person-dot them-dot"></span>Them</legend>
+            <label for="them-born">Born in</label><input id="them-born" name="themBorn" placeholder="City, country" autocomplete="off" maxlength="100">
+            <label for="them-birth-year">Birth year</label><input id="them-birth-year" name="themBirthYear" type="number" placeholder="2000" required min="1900" step="1">
+            <div class="history" id="them-history"></div><button class="text-button add-city" type="button" data-add="them">+ Add a past city</button>
+          </fieldset>
+        </div>
+        <div class="meeting-heading"><span>Where it all crossed</span><span aria-hidden="true">✳</span></div>
+        <div class="meeting-fields"><div><label for="met-place">Met in</label><input id="met-place" name="metPlace" class="city-input" placeholder="Choose a city" autocomplete="off" required maxlength="150"></div><div><label for="met-date">On</label><input type="date" id="met-date" name="metDate" required min="1900-01-01"></div></div>
+
+        <button type="submit" class="calculate-button"><span>Calculate our odds</span><span aria-hidden="true">↗</span></button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </div>
+    <footer><button type="button" id="reset" class="text-button">Start again <span aria-hidden="true">↺</span></button></footer>
+  </main>
+
+  <dialog id="about-dialog"><div class="dialog-top"><span class="eyebrow">THE MODEL</span><button type="button" id="close-dialog" aria-label="Close explanation">×</button></div><h2>Two different chances.</h2><p>These are scenarios under your chosen assumptions, not measured personal probabilities. “Lasting love” cannot be predicted from cities.</p><details class="assumptions" open><summary>Model assumptions</summary><div class="assumption-fields"><div><label for="contacts">Contacts / year, each</label><input form="calculator-form" id="contacts" name="contacts" type="number" value="100" min="0" max="10000" required></div><div><label for="dates">Dates / year, each</label><input form="calculator-form" id="dates" name="dates" type="number" value="4" min="0" max="1000" required></div><div><label for="lasting">Lasting-match chance (%)</label><input form="calculator-form" id="lasting" name="lasting" type="number" value="5" min="0" max="100" step="0.1" required></div><div><label for="pool">Local dating pool (%)</label><input form="calculator-form" id="pool" name="pool" type="number" value="20" min="0.1" max="100" step="0.1" required></div></div></details>
+<p><strong>Meeting this person:</strong> only time you both spent in the meeting city before your meeting date counts. We model random contacts at a constant average rate, with each person equally likely to be encountered.</p><div class="formula">chance = 1 − e<sup>−2 × contacts/year × shared years / (population − 1)</sup></div><p><strong>Finding lasting love:</strong> we count dating years from age 18 to the meeting date. Each city has a pool of eligible people. Dates arrive randomly at your chosen average rate. Each eligible person has your assumed chance of becoming a mutual lasting match. More time means more opportunities; repeat cities reuse the same pool.</p><div class="formula">For each city:<br>p(encounter) = 1 − e<sup>−dates/year × years / pool</sup><br>p(no lasting match) = [1 − match chance × p(encounter)]<sup>pool</sup><br>Overall chance = 1 − product of p(no lasting match)</div><p>The defaults—100 contacts/year, 4 dates/year, 5% lasting-match chance per eligible person, and a 20% local dating pool—are editable assumptions, not research findings. We use a Poisson encounter model and independent matches. It excludes shared friends, workplaces, online dating, and differences in social circles. Pools in different cities are treated as separate.</p><p>Enter every city period, including your birthplace if you lived there. Year ranges run from January 1 of the first year to January 1 of the last year; “Now” means today. The model conditions on your history and does not estimate how likely your moves were. Moving does not receive an arbitrary bonus.</p><p>Population data: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">GeoNames via Open-Meteo</a>. It may be dated and uses city boundaries rather than metro areas.</p><p class="privacy">City searches are sent to Open-Meteo. Your dates and history are not stored.</p></dialog>
+</body>
+</html>

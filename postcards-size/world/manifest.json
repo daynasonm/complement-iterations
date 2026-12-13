@@ -1,0 +1,42 @@
+{
+  "cutlery": {
+    "width": 302.217,
+    "height": 424.399
+  },
+  "swan": {
+    "width": 3810.0,
+    "height": 2007.34
+  },
+  "key": {
+    "width": 408.303,
+    "height": 898.802
+  },
+  "whisperingangels": {
+    "width": 1108.86,
+    "height": 874.724
+  },
+  "watch": {
+    "width": 722.214,
+    "height": 580.639
+  },
+  "swan2": {
+    "width": 711.279,
+    "height": 469.711
+  },
+  "compass": {
+    "width": 1885.67,
+    "height": 1828.55
+  },
+  "cupid": {
+    "width": 3844.2,
+    "height": 3624.03
+  },
+  "mouse": {
+    "width": 659.336,
+    "height": 696.889
+  },
+  "heart": {
+    "width": 1787.72,
+    "height": 2347.23
+  }
+}
